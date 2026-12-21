@@ -51,7 +51,7 @@
   // plain override, so set it inline, below the stats and a touch smaller.
   function fixPortrait() {
     const hero = document.querySelector('.as-hero');
-    if (!hero) return;
+    if (!hero) return false;
     if (window.innerWidth <= 700) {
       hero.style.setProperty('background-position', '4% 90%, 96% 30%', 'important');
       hero.style.setProperty('background-size', '140px auto, 104px auto', 'important');
@@ -59,6 +59,7 @@
       hero.style.removeProperty('background-position');
       hero.style.removeProperty('background-size');
     }
+    return true;
   }
 
   function apply() {
@@ -67,7 +68,10 @@
     rewriteLines(root);
     rewriteBooks(root);
     addTagline(root);
-    fixPortrait();
+    let n = 0;
+    const portraitTimer = setInterval(() => {
+      if (fixPortrait() || ++n > 40) clearInterval(portraitTimer);
+    }, 250);
     addEventListener('resize', fixPortrait, { passive: true });
     return true;
   }

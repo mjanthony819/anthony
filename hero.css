@@ -14,12 +14,6 @@
     0 0 140px rgba(241, 228, 209, 0.05);
 }
 
-/* The bundle animates .as-trail itself. Pinning transform to custom properties
-   lets the cursor script drive the trail in two axes instead of one diagonal. */
-.as-name-stack .as-trail {
-  transform: translate(var(--tx, -5px), var(--ty, -5px)) rotate(0deg) !important;
-}
-
 .as-tag {
   position: absolute;
   left: 50%;
@@ -34,11 +28,5 @@
   pointer-events: none;
 }
 @media (max-width: 700px) {
-  /* The bundle animates .as-trail itself. Pinning transform to custom properties
-   lets the cursor script drive the trail in two axes instead of one diagonal. */
-.as-name-stack .as-trail {
-  transform: translate(var(--tx, -5px), var(--ty, -5px)) rotate(0deg) !important;
-}
-
-.as-tag { font-size: 14px; top: calc(100% + 4px); }
+  .as-tag { font-size: 14px; top: calc(100% + 4px); }
 }

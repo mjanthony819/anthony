@@ -40,6 +40,9 @@
   font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
 }
 .as-sp-head {
+  display: flex;
+  align-items: center;
+  gap: 8px;
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   font-size: 13px;
   font-weight: 700;
@@ -57,12 +60,13 @@
   text-transform: lowercase;
 }
 .as-sp-preview[hidden] { display: none; }
-.as-sp-body { display: flex; align-items: flex-start; gap: 10px; }
+.as-sp-body { display: block; }
 .as-sp-body[hidden] { display: none; }
 .as-sp-art {
   flex: 0 0 auto;
-  width: 40px;
-  height: 40px;
+  margin-left: auto;
+  width: 26px;
+  height: 26px;
   border-radius: 4px;
   overflow: hidden;
   background: rgba(241, 228, 209, .07);
@@ -81,6 +85,7 @@
 .as-sp-row[hidden] { display: none; }
 .as-sp-label {
   flex: 0 0 62px;
+  white-space: nowrap;
   font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
   font-size: 10px;
   letter-spacing: .4px;

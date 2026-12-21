@@ -31,9 +31,6 @@
     const preview = el('span', 'as-sp-preview', 'preview');
     preview.hidden = true;
     head.appendChild(preview);
-    wrap.appendChild(head);
-
-    const body = el('div', 'as-sp-body');
     const art = el('a', 'as-sp-art');
     art.target = '_blank';
     art.rel = 'noopener noreferrer';
@@ -41,13 +38,17 @@
     const img = el('img');
     img.alt = '';
     art.appendChild(img);
+    head.appendChild(art);
+    wrap.appendChild(head);
+
+    const body = el('div', 'as-sp-body');
 
     const rows = el('div', 'as-sp-rows');
     const topTrack = row('top track');
     const topArtist = row('top artist');
     const lastPlayed = row('last played');
     rows.append(topTrack.line, topArtist.line, lastPlayed.line);
-    body.append(art, rows);
+    body.appendChild(rows);
 
     const quiet = el('div', 'as-sp-quiet');
     quiet.hidden = true;

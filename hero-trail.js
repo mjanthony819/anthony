@@ -59,11 +59,12 @@
       const c = cur[i];
       c.x += (tx - c.x) * EASE[i];
       c.y += (ty - c.y) * EASE[i];
-      const next = 'translate(' + c.x.toFixed(2) + 'px, ' + c.y.toFixed(2) + 'px) rotate(0deg)';
-      if (layers[i].style.transform !== next) layers[i].style.transform = next;
+      layers[i].style.setProperty('--tx', c.x.toFixed(2) + 'px');
+      layers[i].style.setProperty('--ty', c.y.toFixed(2) + 'px');
     }
-    // Keep the loop alive: the bundle also writes these transforms on its own
-    // animation frame, and the last write in a frame is the one that paints.
+    // Keep the loop alive. The bundle also animates these layers itself; the
+    // stylesheet pins transform to our custom properties so ours is the one
+    // that paints, and the bundle's inline writes stop showing.
     if (!document.hidden) raf = requestAnimationFrame(tick);
   }
 

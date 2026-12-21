@@ -35,8 +35,8 @@
    on top of the stats block. Drop it below the stats, on the right, where the
    hero is empty, and keep it a touch smaller so the trail has room. */
 @media (max-width: 700px) {
-  .as-hero {
-    background-position: 4% 90%, 96% 30%;
-    background-size: 140px auto, 104px auto;
+  .as-root .as-hero {
+    background-position: 4% 90%, 96% 30% !important;
+    background-size: 140px auto, 104px auto !important;
   }
 }

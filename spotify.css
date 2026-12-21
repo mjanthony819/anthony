@@ -1,0 +1,96 @@
+/* Spotify strip: now playing and top tracks for the last month.
+   Same card as the GitHub heatmap above it: #1e1813 fill, hairline cream
+   border, 6px radius, Inter for prose and IBM Plex Mono for labels. */
+.as-sp {
+  margin-top: 40px;
+  color: #f1e4d1;
+  font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+}
+.as-sp-cap {
+  margin: 0 0 10px;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 12px;
+  letter-spacing: .96px;
+  text-transform: lowercase;
+  color: #f1e4d1;
+}
+.as-sp-card {
+  background: #1e1813;
+  border: 1px solid rgba(241, 228, 209, .14);
+  border-radius: 6px;
+  padding: 14px 16px;
+  display: none;
+}
+.as-sp-card.is-live { display: block; }
+.as-sp-now {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 44px;
+}
+.as-sp-art {
+  flex: 0 0 auto;
+  width: 44px;
+  height: 44px;
+  border-radius: 4px;
+  overflow: hidden;
+  background: rgba(241, 228, 209, .08);
+}
+.as-sp-art[hidden] { display: none; }
+.as-sp-art img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.as-sp-meta { min-width: 0; flex: 1 1 auto; }
+.as-sp-track, .as-sp-artist, .as-sp-quiet { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.as-sp-track {
+  font-size: 13.5px;
+  line-height: 1.35;
+  letter-spacing: -.1px;
+  color: #f1e4d1;
+}
+.as-sp-artist {
+  margin-top: 2px;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 11px;
+  letter-spacing: .2px;
+  color: rgba(241, 228, 209, .58);
+}
+.as-sp-quiet {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 11.5px;
+  letter-spacing: .2px;
+  color: rgba(241, 228, 209, .55);
+}
+.as-sp a { color: inherit; text-decoration: none; }
+.as-sp a:hover .as-sp-track { text-decoration: underline; text-underline-offset: 2px; }
+.as-sp-top { margin-top: 13px; padding-top: 11px; border-top: 1px solid rgba(241, 228, 209, .1); }
+.as-sp-top[hidden] { display: none; }
+.as-sp-sub {
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  letter-spacing: .9px;
+  text-transform: lowercase;
+  color: rgba(241, 228, 209, .45);
+  margin-bottom: 7px;
+}
+.as-sp-list { list-style: none; margin: 0; padding: 0; }
+.as-sp-list li { display: flex; align-items: baseline; gap: 8px; padding: 2px 0; min-width: 0; }
+.as-sp-rank {
+  flex: 0 0 14px;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 10px;
+  color: rgba(241, 228, 209, .32);
+}
+.as-sp-name { font-size: 12.5px; line-height: 1.45; color: #f1e4d1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.as-sp-by {
+  flex: 0 1 auto;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 10.5px;
+  color: rgba(241, 228, 209, .42);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+@media (max-width: 520px) {
+  .as-sp { margin-top: 32px; }
+  .as-sp-card { padding: 12px 13px; }
+  .as-sp-art { width: 38px; height: 38px; }
+  .as-sp-track { font-size: 13px; }
+  .as-sp-name { font-size: 12px; }
+}

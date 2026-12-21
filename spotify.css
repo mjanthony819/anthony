@@ -50,16 +50,12 @@
   text-transform: lowercase;
   margin-bottom: 12px;
 }
-.as-sp-preview {
-  margin-left: 8px;
-  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
-  font-size: 9px;
-  letter-spacing: .6px;
-  font-weight: 400;
-  color: rgba(241, 228, 209, .38);
-  text-transform: lowercase;
+.as-sp-mark {
+  display: flex;
+  align-items: center;
+  margin-right: 7px;
 }
-.as-sp-preview[hidden] { display: none; }
+.as-sp-mark svg { display: block; }
 .as-sp-body { display: block; }
 .as-sp-body[hidden] { display: none; }
 .as-sp-art {

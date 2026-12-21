@@ -47,6 +47,16 @@
   text-transform: lowercase;
   margin-bottom: 12px;
 }
+.as-sp-preview {
+  margin-left: 8px;
+  font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  font-size: 9px;
+  letter-spacing: .6px;
+  font-weight: 400;
+  color: rgba(241, 228, 209, .38);
+  text-transform: lowercase;
+}
+.as-sp-preview[hidden] { display: none; }
 .as-sp-body { display: flex; align-items: flex-start; gap: 10px; }
 .as-sp-body[hidden] { display: none; }
 .as-sp-art {

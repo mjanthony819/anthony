@@ -4,6 +4,7 @@
 (() => {
   'use strict';
   const ENDPOINT = 'https://anthony-spotify.mjanthony819.workers.dev';
+  const PREVIEW = 'spotify-preview.json';
   const DOWN = 'spotify is quiet right now';
 
   const el = (tag, cls, text) => {
@@ -25,7 +26,12 @@
 
   function build() {
     const wrap = el('div', 'as-sp');
-    wrap.appendChild(el('div', 'as-sp-head', 'spotify'));
+    const head = el('div', 'as-sp-head');
+    head.appendChild(el('span', null, 'spotify'));
+    const preview = el('span', 'as-sp-preview', 'preview');
+    preview.hidden = true;
+    head.appendChild(preview);
+    wrap.appendChild(head);
 
     const body = el('div', 'as-sp-body');
     const art = el('a', 'as-sp-art');
@@ -47,7 +53,7 @@
     quiet.hidden = true;
 
     wrap.append(body, quiet);
-    return { wrap, body, art, img, topTrack, topArtist, lastPlayed, quiet };
+    return { wrap, body, art, img, topTrack, topArtist, lastPlayed, quiet, preview };
   }
 
   function fill(entry, text, url) {
@@ -57,8 +63,8 @@
     else entry.value.removeAttribute('href');
   }
 
-  async function getJSON(path) {
-    const res = await fetch(ENDPOINT + path, {
+  async function getJSON(path, base) {
+    const res = await fetch((base || ENDPOINT) + path, {
       cache: 'no-store',
       credentials: 'omit',
       redirect: 'error',
@@ -68,7 +74,8 @@
     return res.json();
   }
 
-  function paint(ui, data) {
+  function paint(ui, data, preview) {
+    ui.preview.hidden = !preview;
     const ok = data && data.ok;
     const has = ok && (data.topTrack || data.topArtist || data.lastPlayed);
     if (!has) {
@@ -104,9 +111,20 @@
     const ui = build();
     heatmap.insertAdjacentElement('afterend', ui.wrap);
     const load = async () => {
-      let data = null;
-      try { data = await getJSON('/summary'); } catch (e) { data = { ok: false }; }
-      paint(ui, data);
+      try {
+        const live = await getJSON('/summary');
+        if (live && live.ok && (live.topTrack || live.topArtist || live.lastPlayed)) {
+          paint(ui, live, false);
+          return;
+        }
+      } catch (e) { /* fall through to the preview */ }
+      try {
+        const res = await fetch(PREVIEW, { cache: 'no-store' });
+        const data = res.ok ? await res.json() : null;
+        paint(ui, data, true);
+      } catch (e) {
+        paint(ui, { ok: false }, false);
+      }
     };
     load();
     setInterval(() => { if (!document.hidden) load(); }, 300000);

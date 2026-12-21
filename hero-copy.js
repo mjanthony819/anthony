@@ -45,12 +45,30 @@
     stack.appendChild(tag);
   }
 
+
+  // Phone: the portrait is a background layer of the hero and, at 390px, it
+  // landed on top of the stats block. The bundle's own stylesheet wins over a
+  // plain override, so set it inline, below the stats and a touch smaller.
+  function fixPortrait() {
+    const hero = document.querySelector('.as-hero');
+    if (!hero) return;
+    if (window.innerWidth <= 700) {
+      hero.style.setProperty('background-position', '4% 90%, 96% 30%', 'important');
+      hero.style.setProperty('background-size', '140px auto, 104px auto', 'important');
+    } else {
+      hero.style.removeProperty('background-position');
+      hero.style.removeProperty('background-size');
+    }
+  }
+
   function apply() {
     const root = document.querySelector('.as-root');
     if (!root) return false;
     rewriteLines(root);
     rewriteBooks(root);
     addTagline(root);
+    fixPortrait();
+    addEventListener('resize', fixPortrait, { passive: true });
     return true;
   }
 

@@ -4,7 +4,6 @@
 (() => {
   'use strict';
   const ENDPOINT = 'https://anthony-spotify.mjanthony819.workers.dev';
-  const PREVIEW = 'spotify-preview.json';
   const DOWN = 'spotify is quiet right now';
 
   const el = (tag, cls, text) => {
@@ -118,14 +117,8 @@
           paint(ui, live);
           return;
         }
-      } catch (e) { /* fall through to the preview */ }
-      try {
-        const res = await fetch(PREVIEW, { cache: 'no-store' });
-        const data = res.ok ? await res.json() : null;
-        paint(ui, data);
-      } catch (e) {
-        paint(ui, { ok: false });
-      }
+      } catch (e) { /* fall through to the quiet state */ }
+      paint(ui, { ok: false });
     };
     load();
     setInterval(() => { if (!document.hidden) load(); }, 300000);

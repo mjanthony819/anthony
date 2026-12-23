@@ -1,0 +1,20 @@
+/* Dot-matrix wave behind the hero. Additive, like hero.css: the wrapper has no
+   height, so it adds nothing to the layout, and it sticks with the pinned hero
+   instead of scrolling out from under it. The hero keeps its own background
+   images on top (they paint inside its stacking context, above this layer). */
+.as-wave-wrap {
+  position: sticky;
+  top: 0;
+  height: 0;
+  z-index: 0;
+  pointer-events: none;
+}
+.as-wave-wrap > canvas {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100svh;
+  display: block;
+  opacity: 0;
+}

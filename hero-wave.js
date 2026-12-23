@@ -14,7 +14,7 @@
 
   // ---- tuning: the look is these numbers ----
   const CFG = {
-    speed: 0.40,      // field time units per second (slow)
+    speed: 1.20,      // field time units per second (slow)
     pitch: 6.4,       // css px between dot centres, before the dot cap widens it
     maxDots: 18000,
     dprCap: 1.5,

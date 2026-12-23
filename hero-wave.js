@@ -8,22 +8,28 @@
    and under every line of text.
 
    Motion: slow drift, one static frame when the reader asks for reduced motion,
-   and the loop stops whenever the hero is off-screen or the tab is hidden. */
+   and the loop stops whenever the hero is off-screen or the tab is hidden. The
+   field is solved at 30fps and is held still while the page scrolls or the hero
+   takeover is still easing, so the wave never competes with the scroll. */
 (() => {
   'use strict';
 
   // ---- tuning: the look is these numbers ----
   const CFG = {
-    speed: 1.20,      // field time units per second (slow)
-    pitch: 6.4,       // css px between dot centres, before the dot cap widens it
-    maxDots: 18000,
-    dprCap: 1.5,
+    speed: 1.20,      // field time units per second (matches the reference pace)
+    pitch: 10.0,      // css px between dot centres, before the dot cap widens it
+    maxDots: 6500,    // dot count is the cost: the field is solved once per dot
+    maxPitch: 18,     // ceiling so a very large screen does not get huge dots
+    dprCap: 1,        // the mask is soft and the field is upscaled; retina buys nothing
+    fps: 30,          // redraw ceiling; the drift is slow enough that 60 buys nothing
+    holdMs: 520,      // stop redrawing this long after the last scroll / takeover paint
     base: 0.45,       // canvas opacity once faded in
     fadeMs: 900,
     level: 0.82        // brightness scale on the field itself
   };
 
   const TAU = Math.PI * 2;
+  const FRAME_MS = 1000 / CFG.fps; // the loop's redraw interval
 
   // ---------- static value-noise tables ----------
   const NT = 128, NMASK = NT - 1;
@@ -133,9 +139,10 @@
   let wrap, canvas, ctx, hero, root;
   let W = 0, H = 0, dpr = 1, cols = 0, rows = 0, cellW = 0, cellH = 0;
   let fieldCanvas, fieldCtx, fieldImage, maskCanvas;
-  let t = 0.9, frames = 0, running = false, raf = 0, last = 0, onScreen = true;
+  let t = 0.9, frames = 0, running = false, raf = 0, last = 0, lastPaint = 0, onScreen = true;
   let reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
   let fadeStart = 0, opacity = 0, lastBlur = 'none', covered = false, settled = false;
+  let holdUntil = 0, drawMs = 0, drawCount = 0;
 
   function buildMask() {
     maskCanvas = document.createElement('canvas');
@@ -170,6 +177,7 @@
 
     let pitch = CFG.pitch;
     if ((w * h) / (pitch * pitch) > CFG.maxDots) pitch = Math.sqrt((w * h) / CFG.maxDots);
+    if (pitch > CFG.maxPitch) pitch = CFG.maxPitch;
     cellW = pitch * dpr;
     cellH = pitch * dpr;
     cols = Math.max(1, Math.ceil(W / cellW));
@@ -188,6 +196,7 @@
 
   function draw(now) {
     if (!cols || !rows) return;
+    const t0 = performance.now();
     const data = fieldImage.data;
     let idx = 0;
     for (let j = 0; j < rows; j++) {
@@ -215,6 +224,8 @@
     ctx.drawImage(maskCanvas, 0, 0, W, H);
     ctx.globalCompositeOperation = 'source-over';
     frames++;
+    drawMs += performance.now() - t0;
+    drawCount++;
   }
 
   // The hero fades and scales as the page scrolls (takeover.js), so the wave
@@ -246,6 +257,14 @@
 
   function loop(now) {
     raf = 0;
+    if (!running) return;
+    raf = requestAnimationFrame(loop);
+    if (now - lastPaint < FRAME_MS - 1) return; // display rate -> CFG.fps
+    lastPaint = now;
+    // Scrolling and the hero takeover are the two moments the page has to stay
+    // smooth, so the field is held still there: the canvas keeps its last frame
+    // and only its opacity follows the hero, which is a style write, not a solve.
+    if (now < holdUntil) { last = 0; paintOpacity(now); return; }
     if (last) {
       const dt = Math.min(0.06, (now - last) / 1000);
       t += dt * CFG.speed;
@@ -253,13 +272,13 @@
     last = now;
     draw(t);
     paintOpacity(now);
-    if (running) raf = requestAnimationFrame(loop);
   }
 
   function start() {
     if (running || !canvas) return;
     running = true;
     last = 0;
+    lastPaint = 0;
     raf = requestAnimationFrame(loop);
   }
 
@@ -317,7 +336,11 @@
     }, { threshold: 0 }).observe(hero);
 
     document.addEventListener('visibilitychange', sync);
-    addEventListener('scroll', sync, { passive: true });
+    const hold = () => { holdUntil = performance.now() + CFG.holdMs; };
+    addEventListener('scroll', () => { hold(); sync(); }, { passive: true });
+    // takeover.js eases the hero's transform, opacity and blur over about half a
+    // second after the last scroll, so watch the hero itself and hold while it moves.
+    if (hero) new MutationObserver(hold).observe(hero, { attributes: true, attributeFilter: ['style'] });
 
     const mq = matchMedia('(prefers-reduced-motion: reduce)');
     const onMq = () => { reduce = mq.matches; sync(); };
@@ -334,7 +357,13 @@
     window.__heroWave = {
       get frames() { return frames; },
       get running() { return running; },
-      get t() { return t; }
+      get t() { return t; },
+      get cols() { return cols; },
+      get rows() { return rows; },
+      get dots() { return cols * rows; },
+      get dpr() { return dpr; },
+      get avgDrawMs() { return drawCount ? drawMs / drawCount : 0; },
+      get holdLeft() { return Math.max(0, holdUntil - performance.now()); }
     };
 
     sync();

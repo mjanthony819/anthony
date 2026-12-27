@@ -12,9 +12,6 @@
   ]);
 
   const TAGLINE = "building things that probably shouldn't exist.";
-  const BOOK_TITLE = 'currently reading';
-  const BOOK_VALUE = 'picking one now';
-
   function rewriteLines(root) {
     root.querySelectorAll('.as-st, .as-sec-i, .as-sec-t, .as-rt, .as-bt').forEach((el) => {
       if (el.children.length) return;
@@ -22,18 +19,6 @@
       const next = LINES.get(text);
       if (next) el.textContent = next;
     });
-  }
-
-  function rewriteBooks(root) {
-    const books = root.querySelector('.as-books');
-    if (!books || books.dataset.rw) return;
-    const items = books.querySelectorAll('.as-sec-i');
-    const title = books.querySelector('.as-sec-t');
-    if (!items.length || !title) return;
-    title.textContent = BOOK_TITLE;
-    items[0].textContent = BOOK_VALUE;
-    for (let i = 1; i < items.length; i++) items[i].remove();
-    books.dataset.rw = '1';
   }
 
   function addTagline(root) {
@@ -66,7 +51,6 @@
     const root = document.querySelector('.as-root');
     if (!root) return false;
     rewriteLines(root);
-    rewriteBooks(root);
     addTagline(root);
     let n = 0;
     const portraitTimer = setInterval(() => {
